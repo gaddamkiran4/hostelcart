@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelMart | Dorm Essentials Delivered</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- General Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e74c3c;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+        .search-bar {
+            width: 80%;
+            max-width: 600px;
+            display: flex;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 12px 25px;
+            background: #3498db;
+            border: none;
+            color: white;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        /* --- Categories --- */
+        .container {
+            width: 90%;
+            margin: 2rem auto;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .cat-card {
+            background: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cat-card:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        /* --- Product Grid --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            background: #eee;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #34495e;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; } /* Hide nav on mobile for simplicity */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Hostel<span>Mart</span></a>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Orders</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Login</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart fa-lg"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Dorm Life Made Easy</h1>
+        <p>Snacks, Stationery, and Laundry – All at your doorstep.</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for Maggi, notebooks, or laundry bags...">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Categories</h2>
+        <div class="categories">
+            <div class="cat-card">🍜 Snacks & Food</div>
+            <div class="cat-card">📚 Stationery</div>
+            <div class="cat-card">🧺 Laundry Care</div>
+            <div class="cat-card">💡 Electronics</div>
+            <div class="cat-card">🛋️ Room Decor</div>
+        </div>
+
+        <h2 class="section-title">Student Favorites</h2>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1610450919957-23cc02f40053?auto=format&fit=crop&w=300&q=80" alt="Instant Noodles" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Instant Noodles (Pack of 12)</div>
+                    <div class="product-price">$12.99</div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=300&q=80" alt="Notebook" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">A5 Spiral Notebook</div>
+                    <div class="product-price">$4.50</div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80" alt="Laundry Bag" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Mesh Laundry Bag</div>
+                    <div class="product-price">$8.00</div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1522273400909-fd1a8f77637e?auto=format&fit=crop&w=300&q=80" alt="Study Lamp" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">LED Study Lamp</div>
+                    <div class="product-price">$15.99</div>
+                    <button class="btn-add">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 HostelMart. Created for Students by Students.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Contact: support@hostelmart.com</p>
+    </footer>
+
+    <script>
+        // Basic Logic for Add to Cart
+        let count = 0;
+        const cartBadge = document.querySelector('.cart-count');
+        const addButtons = document.querySelectorAll('.btn-add');
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                count++;
+                cartBadge.innerText = count;
+                button.innerText = "Added!";
+                button.style.background = "#27ae60";
+                setTimeout(() => {
+                    button.innerText = "Add to Cart";
+                    button.style.background = "#2c3e50";
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
